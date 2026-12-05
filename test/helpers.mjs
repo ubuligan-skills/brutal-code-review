@@ -8,7 +8,8 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const SKILL = path.join(ROOT, 'skills', 'brutal-code-review');
 
 export function tempDir(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brutal-review-test-'));
+  // realpath: on macOS the temp folder is a symlink (/var -> /private/var) and child processes see the real path.
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'brutal-review-test-')));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return dir;
 }
