@@ -68,6 +68,7 @@ function platformLabel(mr) {
 }
 
 function statusNote(f) {
+  if (f.status === 'failed') return `> **Not posted** — ${f.error ?? 'posting failed'}`;
   if (f.status === 'unmapped') return `> **Not anchored** — ${f.error ?? 'line is not part of the current diff'}`;
   return '';
 }
@@ -87,15 +88,20 @@ function renderFinding(f, n, platform, anchored) {
   return out;
 }
 
+export function shownFindings(report) {
+  if (report.mode !== 'post') return report.findings;
+  return report.findings.filter((f) => ['failed', 'unmapped', 'pending'].includes(f.status));
+}
+
 export function renderReview(report) {
   const mr = report.mergeRequest;
   const platform = mr.platform;
   const s = report.summary;
-  const shown = report.findings;
+  const shown = shownFindings(report);
   const anchored = shown.filter((f) => !f.general && f.status !== 'unmapped');
   const notes = shown.filter((f) => f.general || f.status === 'unmapped');
-
   const verdict = s.verdict ?? verdictOf(report.findings);
+
   const out = [
     `# Brutal Code Review — ${mr.title || mr.url}`,
     '',
@@ -103,7 +109,7 @@ export function renderReview(report) {
     '',
     '| | |',
     '|-|-|',
-    `| Source | ${mr.source ? `${mr.source} ` : 'diff '}(\`${mr.url.replace(/^file:/, '')}\`) |`,
+    `| Source | ${mr.source ? `${mr.source} ` : 'pasted diff '}(\`${mr.url.replace(/^file:/, '')}\`) |`,
     `| Platform | ${platformLabel(mr)} |`,
     `| Reviewed at | ${report.reviewedAt} |`,
     ...(mr.stack && Object.keys(mr.stack).length ? [`| Stack | ${describeStack(mr.stack)} |`] : []),
@@ -117,6 +123,12 @@ export function renderReview(report) {
     const low = report.dropped.filter((f) => f.confidence === 'low').length;
     out.push(`- Left out to keep the review precise: ${low} low-confidence · ${report.dropped.length - low} extra suggestions`);
   }
+  if (report.mode === 'post') {
+    const b = s.byStatus ?? {};
+    out.push(
+      `- Posted: ${b.posted ?? 0} · already posted: ${b['skipped-duplicate'] ?? 0} · failed: ${b.failed ?? 0} · not anchored: ${b.unmapped ?? 0} · not posted: ${b.pending ?? 0}`,
+    );
+  }
   out.push('');
   if (s.filesSkipped.length) {
     out.push('<details><summary>Skipped files</summary>', '');
@@ -126,7 +138,8 @@ export function renderReview(report) {
 
   out.push('## Findings', '');
   if (anchored.length === 0) {
-    out.push(report.findings.length ? 'No line-anchored findings; see the notes below.' : 'No actionable findings.', '');
+    const none = report.findings.length ? 'No line-anchored findings; see the notes below.' : 'No actionable findings.';
+    out.push(report.mode === 'post' && report.findings.length ? 'All anchored findings were posted.' : none, '');
     if (report.findings.length === 0 && s.reviewedFiles?.length) {
       out.push('Reviewed files:', '', ...s.reviewedFiles.map((p) => `- \`${p}\``), '');
     }

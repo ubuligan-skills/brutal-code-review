@@ -151,11 +151,14 @@ export function summarize(mr, findings) {
   const filesSkipped = mr.files.filter((f) => f.skipped).map((f) => ({ path: f.path, reason: f.skipped.reason }));
   const bySeverity = Object.fromEntries(SEVERITIES.map((s) => [s, 0]));
   for (const f of findings) bySeverity[f.severity] = (bySeverity[f.severity] ?? 0) + 1;
+  const byStatus = {};
+  for (const f of findings) byStatus[f.status] = (byStatus[f.status] ?? 0) + 1;
   return {
     filesReviewed: mr.files.length - filesSkipped.length,
     reviewedFiles: mr.files.filter((f) => !f.skipped).map((f) => f.path),
     filesSkipped,
     bySeverity,
+    byStatus,
     verdict: verdictOf(findings),
   };
 }
@@ -174,7 +177,7 @@ export function publicMr(mr) {
   };
 }
 
-export function validateFindings(mr, findings, rules, { now = new Date(), maxSuggestions = MAX_SUGGESTIONS } = {}) {
+export function validateFindings(mr, findings, rules, { mode = 'file', now = new Date(), maxSuggestions = MAX_SUGGESTIONS } = {}) {
   if (!Array.isArray(findings)) throw new CliError('findings must be a JSON array', EXIT.INPUT);
   const files = new Map(mr.files.map((f) => [f.path, f]));
   const invalid = [];
@@ -190,6 +193,7 @@ export function validateFindings(mr, findings, rules, { now = new Date(), maxSug
     report: {
       mergeRequest: publicMr(mr),
       reviewedAt: now.toISOString(),
+      mode,
       summary: summarize(mr, kept),
       findings: kept,
       dropped,

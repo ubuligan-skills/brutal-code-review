@@ -70,7 +70,7 @@ function lockedAngularMajor(root) {
 }
 
 /**
- * From the project folder (parse --project): the @angular/core version (lockfile
+ * From the project folder (parse --project, repository reviews): the @angular/core version (lockfile
  * first, else the package.json range) and architecture signals read from a few known files,
  * without walking the tree.
  */

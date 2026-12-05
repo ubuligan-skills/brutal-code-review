@@ -170,7 +170,7 @@ const commands = {
     const projectConfig = flags.config ? findProjectConfig(flags.config) : (mr.ruleConfig ?? null);
     const maxSuggestions = flags['max-suggestions'] === undefined ? MAX_SUGGESTIONS : Number(flags['max-suggestions']);
     if (!Number.isInteger(maxSuggestions) || maxSuggestions < 0) throw new CliError('--max-suggestions must be a whole number >= 0', EXIT.INPUT);
-    const { invalid, report } = validateFindings(mr, findings, loadRuleSet({ projectConfig }), { maxSuggestions });
+    const { invalid, report } = validateFindings(mr, findings, loadRuleSet({ projectConfig }), { mode: 'file', maxSuggestions });
     const counts = {
       pending: report.findings.filter((f) => f.status === 'pending' && !f.general).length,
       general: report.findings.filter((f) => f.general).length,

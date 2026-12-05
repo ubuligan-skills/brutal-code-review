@@ -47,7 +47,7 @@ test('parse → validate → render writes review.md', (t) => {
   assert.equal(render.status, 0, render.stderr);
   const md = fs.readFileSync(p('review.md'), 'utf8');
   assert.match(md, /^# Brutal Code Review — Demo/);
-  assert.ok(md.includes("> **Verdict: APPROVE AFTER FIXES** — worst finding: minor"), md);
+  assert.ok(md.includes('> **Verdict: APPROVE AFTER FIXES** — worst finding: minor'), md);
   assert.match(md, /\| Platform \| GitLab \|/);
   assert.match(md, /JS-001 — Loose equality · line 2/);
   assert.match(md, /```suggestion:-0\+0\nif \(a === 1\) run\(\);\n```/);
