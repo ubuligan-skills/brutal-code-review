@@ -5,7 +5,7 @@ license: MIT
 argument-hint: "[diff-file | pr-number | --staged | --base <ref>] [output.md]"
 allowed-tools: Read, Write, Glob, Grep, Bash(node:*)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   requires: "Node.js >= 18, git; gh only for pull request numbers"
 ---
 
