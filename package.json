@@ -1,0 +1,14 @@
+{
+  "name": "brutal-code-review",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Brutally honest, zero-fluff code review skill for AI coding agents (Agent Skills / skills.sh).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  }
+}

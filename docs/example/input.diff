@@ -1,0 +1,30 @@
+diff --git a/src/routes/invoices.ts b/src/routes/invoices.ts
+index 0fd8136..e463539 100644
+--- a/src/routes/invoices.ts
++++ b/src/routes/invoices.ts
+@@ -1,9 +1,25 @@
+ import { Router } from 'express';
+ import { db } from '../db';
+ import { requireUser } from '../auth';
++import { sendMail } from '../mail';
+ 
+ export const invoices = Router();
+ 
+ invoices.get('/invoices', requireUser, async (req, res) => {
+   res.json(await db.invoice.findMany({ where: { ownerId: req.user.id } }));
+ });
++
++invoices.get('/invoices/:id', requireUser, async (req, res) => {
++  const invoice = await db.invoice.findUnique({ where: { id: req.params.id } });
++  res.json(invoice);
++});
++
++invoices.get('/invoices/search', requireUser, async (req, res) => {
++  const rows = await db.$queryRawUnsafe(`SELECT * FROM invoices WHERE number LIKE '%${req.query.q}%'`);
++  res.json(rows);
++});
++
++invoices.post('/invoices/:id/email', requireUser, async (req, res) => {
++  sendMail(req.user.email, `Invoice ${req.params.id}`);
++  res.status(202).end();
++});

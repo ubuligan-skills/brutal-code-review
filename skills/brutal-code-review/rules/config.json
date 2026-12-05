@@ -1,0 +1,66 @@
+{
+  "version": 2,
+  "languages": {
+    "csharp": { "extensions": [".cs"] },
+    "go": { "extensions": [".go"] },
+    "java": { "extensions": [".java"] },
+    "typescript": { "extensions": [".ts", ".mts", ".cts", ".tsx"] },
+    "javascript": { "extensions": [".js", ".mjs", ".cjs", ".jsx"] },
+    "react": { "extensions": [".jsx", ".tsx"] },
+    "angular": { "extensions": [".ts", ".html"], "framework": "angular" }
+  },
+  "packs": {
+    "core": {
+      "title": "Core: code smells, refactorings, design patterns, anti-patterns",
+      "enabled": true
+    },
+    "guard": {
+      "title": "Guard: access control, injection, secrets, unsafe input",
+      "enabled": true
+    },
+    "csharp": {
+      "title": "C#: idioms and code smells",
+      "enabled": true
+    },
+    "golang": {
+      "title": "Go: idiomatic Go",
+      "enabled": true
+    },
+    "js-core": {
+      "title": "JS core: JavaScript and TypeScript practices",
+      "enabled": true
+    },
+    "react-core": {
+      "title": "React core: structure, state, security",
+      "enabled": true
+    },
+    "react-state": {
+      "title": "React state: state and effects without useEffect misuse",
+      "enabled": true
+    },
+    "angular": {
+      "title": "Angular: reactivity, change detection, HTTP, security, templates (Angular projects only)",
+      "enabled": true
+    }
+  },
+  "skip": [
+    "package-lock.json",
+    "yarn.lock",
+    "pnpm-lock.yaml",
+    "go.sum",
+    "*.min.js",
+    "*.min.css",
+    "*.map",
+    "dist/**",
+    "build/**",
+    "bin/Debug/**",
+    "bin/Release/**",
+    "obj/**",
+    "vendor/**",
+    "node_modules/**",
+    "*.g.cs",
+    "*.Designer.cs",
+    "*.generated.*",
+    "*.pb.go"
+  ]
+}
