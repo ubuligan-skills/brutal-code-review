@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "brutal-code-review": {
+      "commit": "33b928e34cfdfe8f504c2bc79a989b14c7b0a030",
+      "computedHash": "94f9baf96324a3444a1c16f3507f79ffeb9cf50eb172a8153711aed1bba171ba",
+      "skillPath": "skills/brutal-code-review/SKILL.md",
+      "source": "ubuligan-skills/brutal-code-review",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
